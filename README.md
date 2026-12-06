@@ -1,6 +1,6 @@
 # ModernLrc media
 
-Generated images for [ModernLrc](https://github.com/Anthonyy232/ModernLrcParser), kept off `main` so it stays light. Everything here is rebuilt from files on this branch and a checkout of `main`; nothing is fetched at build time.
+Generated images for [ModernLrc](https://github.com/Anthonyy232/ModernLrc), kept off `main` so it stays light. Everything here is rebuilt from files on this branch and a checkout of `main`; nothing is fetched at build time.
 
 | Output | Made by |
 | --- | --- |
@@ -41,4 +41,4 @@ node releases/banner.cjs <path to main checkout> X.Y.Z "One short highlight"
 
 That records the highlight in `releases/banners.json` and writes `releases/vX.Y.Z.png`. Without a version it redraws every banner. Commit, push, and open the release notes with the raw URL:
 
-`https://raw.githubusercontent.com/Anthonyy232/ModernLrcParser/media/releases/vX.Y.Z.png`
+`https://raw.githubusercontent.com/Anthonyy232/ModernLrc/media/releases/vX.Y.Z.png`

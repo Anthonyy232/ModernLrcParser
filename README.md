@@ -11,7 +11,7 @@ Generated images for [ModernLrc](https://github.com/Anthonyy232/ModernLrcParser)
 
 The README panels show real code and what it printed. `readme/capture/` is a console project holding the exact snippets, one `#region` each, built against the library in the `main` checkout. Running it writes each snippet (`readme/inputs/<name>.cs.txt`) and its output (`<name>.out.txt`) as text, and `build.cjs` draws the panels from those files. Headlines and copy come from `site/index.html` on `main`, the logo from `assets/logo.svg`.
 
-Needs Node, the .NET 10 SDK, and Windows (the panels use the system's Segoe UI and Cascadia Code; Instrument Serif is in `fonts/`).
+Needs Node, the .NET SDK that `main`'s `global.json` names, and Windows (the panels use the system's Segoe UI and Cascadia Code; Instrument Serif is in `fonts/`).
 
 ## Setup
 

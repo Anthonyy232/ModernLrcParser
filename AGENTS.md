@@ -1,6 +1,6 @@
 # Working on ModernLrc
 
-A .NET library that parses, edits and writes `.lrc` lyrics files, kept Native AOT and trim compatible. It reaches users as the `ModernLrc` package on nuget.org, with a landing page and docs on GitHub Pages. The repo is `ModernLrcParser`; the product name everywhere else is ModernLrc.
+A .NET library that parses, edits and writes `.lrc` lyrics files, kept Native AOT and trim compatible. It reaches users as the `ModernLrc` package on nuget.org, with a landing page and docs on GitHub Pages.
 
 ## Building
 

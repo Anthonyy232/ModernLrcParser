@@ -19,7 +19,7 @@ repos:
     hooks:
       - id: dotnet-format
         name: dotnet format
-        entry: dotnet format ModernLrcParser.sln --verbosity minimal
+        entry: dotnet format ModernLrc.sln --verbosity minimal
         language: system
         pass_filenames: false
         files: \.(cs|csproj|props|sln|json|editorconfig)$

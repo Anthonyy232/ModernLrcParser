@@ -6,13 +6,13 @@
 <p align="center">
   <a href="https://www.nuget.org/packages/ModernLrc"><img src="https://img.shields.io/nuget/v/ModernLrc?style=flat-square" alt="NuGet version"></a>
   <a href="https://www.nuget.org/packages/ModernLrc"><img src="https://img.shields.io/nuget/dt/ModernLrc?style=flat-square" alt="NuGet downloads"></a>
-  <a href="https://github.com/Anthonyy232/ModernLrcParser/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anthonyy232/ModernLrcParser/checks.yml?style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Anthonyy232/ModernLrcParser?style=flat-square" alt="License"></a>
+  <a href="https://github.com/Anthonyy232/ModernLrc/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anthonyy232/ModernLrc/checks.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Anthonyy232/ModernLrc?style=flat-square" alt="License"></a>
 </p>
 
 <p align="center">
   <a href="https://www.nuget.org/packages/ModernLrc"><img src="https://img.shields.io/badge/NuGet-111111?style=for-the-badge&logo=nuget&logoColor=white" alt="NuGet"></a>
-  <a href="https://anthonyy232.github.io/ModernLrcParser/"><img src="https://img.shields.io/badge/Website-111111?style=for-the-badge" alt="Website"></a>
+  <a href="https://anthonyy232.github.io/ModernLrc/"><img src="https://img.shields.io/badge/Website-111111?style=for-the-badge" alt="Website"></a>
 </p>
 
 <picture>
@@ -77,11 +77,11 @@ LRC0002 Error L2:C1 '[0x:17.40]' is not a valid timestamp.
 LRC0050 Info L2:C11 Free text without timestamp dropped.
 ```
 
-`LrcStrictness.Strict` throws on the first error instead. Every code is in the [diagnostics reference](https://anthonyy232.github.io/ModernLrcParser/articles/diagnostics-reference.html).
+`LrcStrictness.Strict` throws on the first error instead. Every code is in the [diagnostics reference](https://anthonyy232.github.io/ModernLrc/articles/diagnostics-reference.html).
 
-For playback, `FindLineAt` finds the line at a position and `LinesInRange` the lines coming up; both apply the file's `[offset:N]`, and each line's `EffectiveVoice` is already resolved. Documents are immutable: edit one with `LrcDocumentBuilder` or a `with` expression. Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips).
+For playback, `FindLineAt` finds the line at a position and `LinesInRange` the lines coming up; both apply the file's `[offset:N]`, and each line's `EffectiveVoice` is already resolved. Documents are immutable: edit one with `LrcDocumentBuilder` or a `with` expression. Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrc/articles/getting-started.html#round-trips).
 
-[Getting started](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html) walks through parsing, editing, writing and async use.
+[Getting started](https://anthonyy232.github.io/ModernLrc/articles/getting-started.html) walks through parsing, editing, writing and async use.
 
 ## Supported LRC
 
@@ -96,7 +96,7 @@ For playback, `FindLineAt` finds the line at a position and `LinesInRange` the l
 | Non-standard timestamps | `[00:01]` `[00:01.500]` `[1:02:33.45]` `[01:23,45]` | Accepted, with an informational diagnostic |
 | ID3 language prefix | `eng\|\|[00:01.00]text` | Prefix removed, with an informational diagnostic |
 
-Files that aren't UTF-8 and have no BOM are read as Latin-1. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding` (see [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html)).
+Files that aren't UTF-8 and have no BOM are read as Latin-1. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding` (see [Encoding pipeline](https://anthonyy232.github.io/ModernLrc/articles/encoding-pipeline.html)).
 
 ## Comparison
 
@@ -162,7 +162,7 @@ Requires .NET 10 or later.
 
 ## Feedback
 
-Report bugs in [issues](https://github.com/Anthonyy232/ModernLrcParser/issues) and suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrcParser/discussions).
+Report bugs in [issues](https://github.com/Anthonyy232/ModernLrc/issues) and suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrc/discussions).
 
 ## License
 

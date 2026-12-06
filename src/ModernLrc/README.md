@@ -6,7 +6,7 @@ A fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. Native AOT compat
 - Malformed input produces diagnostics with stable codes and line/column positions instead of exceptions.
 - Reads strings, spans, `TextReader`, bytes, streams and files, sync and async, with encoding detection.
 - `FindLineAt` and `LinesInRange` look up lines by playback position, applying `[offset:N]`.
-- Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips) (timestamps are written as `mm:ss.xx` by default).
+- Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrc/articles/getting-started.html#round-trips) (timestamps are written as `mm:ss.xx` by default).
 
 ```csharp
 using ModernLrc;
@@ -25,8 +25,8 @@ var doc = new LrcDocumentBuilder()
 string lrc = LrcWriter.Write(doc);
 ```
 
-Documentation and API reference: <https://anthonyy232.github.io/ModernLrcParser/>
+Documentation and API reference: <https://anthonyy232.github.io/ModernLrc/>
 
-Source, benchmarks and issues: <https://github.com/Anthonyy232/ModernLrcParser>
+Source, benchmarks and issues: <https://github.com/Anthonyy232/ModernLrc>
 
 Licensed under the GNU General Public License v3.0 only. Versions up to 2.0.2 were released under the MIT License.

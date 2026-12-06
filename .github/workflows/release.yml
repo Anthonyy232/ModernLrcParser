@@ -23,13 +23,13 @@ jobs:
           global-json-file: global.json
 
       - name: Restore
-        run: dotnet restore ModernLrcParser.sln
+        run: dotnet restore ModernLrc.sln
 
       - name: Build
-        run: dotnet build ModernLrcParser.sln -c Release --no-restore
+        run: dotnet build ModernLrc.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test --solution ModernLrcParser.sln -c Release --no-build
+        run: dotnet test --solution ModernLrc.sln -c Release --no-build
 
       - name: AOT publish + smoke
         run: |

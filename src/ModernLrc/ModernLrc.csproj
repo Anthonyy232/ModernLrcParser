@@ -19,9 +19,9 @@
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageProjectUrl>https://anthonyy232.github.io/ModernLrcParser/</PackageProjectUrl>
-    <PackageReleaseNotes>See https://github.com/Anthonyy232/ModernLrcParser/releases</PackageReleaseNotes>
-    <RepositoryUrl>https://github.com/Anthonyy232/ModernLrcParser</RepositoryUrl>
+    <PackageProjectUrl>https://anthonyy232.github.io/ModernLrc/</PackageProjectUrl>
+    <PackageReleaseNotes>See https://github.com/Anthonyy232/ModernLrc/releases</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/Anthonyy232/ModernLrc</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 

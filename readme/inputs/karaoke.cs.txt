@@ -3,10 +3,10 @@ var doc = LrcParser.Parse("""
     """).Document;
 
 var now = TimeSpan.FromSeconds(24);
-if (doc.FindLineAt(now) is LrcEnhancedLine line)
-    foreach (var word in line.Words)
-    {
-        var at = doc.GetEffectiveTime(word.Timestamp);
-        string state = at <= now ? "sung" : "";
-        Console.WriteLine($"{word.Timestamp}  {word.Text,-6} {state}");
-    }
+var line = (LrcEnhancedLine)doc.FindLineAt(now)!;
+foreach (var word in line.Words)
+{
+    var at = doc.GetEffectiveTime(word.Timestamp);
+    string state = at <= now ? "sung" : "";
+    Console.WriteLine($"{word.Timestamp} {word.Text,-6}{state}");
+}

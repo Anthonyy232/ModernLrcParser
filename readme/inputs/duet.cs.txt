@@ -6,4 +6,7 @@ var doc = LrcParser.Parse("""
     """).Document;
 
 foreach (var line in doc.Lines)
-    Console.WriteLine($"{line.EffectiveVoice,-7} {line.GetText()}");
+{
+    var voice = line.EffectiveVoice;
+    Console.WriteLine($"{voice,-7} {line.GetText()}");
+}

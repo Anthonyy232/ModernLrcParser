@@ -19,16 +19,16 @@ Capture("hero", () =>
 Capture("parse", () =>
 {
     #region parse
-    var result = LrcParser.Parse("""
+    var doc = LrcParser.Parse("""
         [ti:Paper Lanterns]
         [ar:The Tide Pools]
         [00:12.00]Paper lanterns on the water
         [00:17.40]Drifting where the river bends
         [00:23.10][01:04.60]Carry me home
-        """);
+        """).Document;
 
-    var doc = result.Document;
-    Console.WriteLine($"{doc.Metadata.Title} by {doc.Metadata.Artist}");
+    var meta = doc.Metadata;
+    Console.WriteLine($"{meta.Title} by {meta.Artist}");
     foreach (var line in doc.Lines)
         Console.WriteLine($"{line.Timestamp}  {line.GetText()}");
     #endregion
@@ -42,13 +42,13 @@ Capture("karaoke", () =>
         """).Document;
 
     var now = TimeSpan.FromSeconds(24);
-    if (doc.FindLineAt(now) is LrcEnhancedLine line)
-        foreach (var word in line.Words)
-        {
-            var at = doc.GetEffectiveTime(word.Timestamp);
-            string state = at <= now ? "sung" : "";
-            Console.WriteLine($"{word.Timestamp}  {word.Text,-6} {state}");
-        }
+    var line = (LrcEnhancedLine)doc.FindLineAt(now)!;
+    foreach (var word in line.Words)
+    {
+        var at = doc.GetEffectiveTime(word.Timestamp);
+        string state = at <= now ? "sung" : "";
+        Console.WriteLine($"{word.Timestamp} {word.Text,-6}{state}");
+    }
     #endregion
 });
 
@@ -63,7 +63,10 @@ Capture("duet", () =>
         """).Document;
 
     foreach (var line in doc.Lines)
-        Console.WriteLine($"{line.EffectiveVoice,-7} {line.GetText()}");
+    {
+        var voice = line.EffectiveVoice;
+        Console.WriteLine($"{voice,-7} {line.GetText()}");
+    }
     #endregion
 });
 
@@ -71,16 +74,13 @@ Capture("roundtrip", () =>
 {
     #region roundtrip
     var doc = LrcParser.Parse("""
-        [ti:Paper Lanterns]
         [offset:250]
-        [00:12.00]Paper lanterns on the water
         [00:23.10][01:04.60]F: Carry me home
         [01:10.00]<01:10.00>Carry <01:10.70>me <01:11.20>home
         """).Document;
 
     var shifted = new LrcDocumentBuilder(doc)
-        .ShiftAll(TimeSpan.FromSeconds(1.5))
-        .Build();
+        .ShiftAll(TimeSpan.FromSeconds(1.5)).Build();
 
     string lrc = LrcWriter.Write(shifted);
     Console.Write(lrc);

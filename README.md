@@ -4,19 +4,10 @@
 </picture>
 
 <p align="center">
-  <a href="https://www.nuget.org/packages/ModernLrc"><img src="https://img.shields.io/nuget/v/ModernLrc?style=flat-square" alt="NuGet version"></a>
-  <a href="https://www.nuget.org/packages/ModernLrc"><img src="https://img.shields.io/nuget/dt/ModernLrc?style=flat-square" alt="NuGet downloads"></a>
-  <a href="https://github.com/Anthonyy232/ModernLrcParser/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/Anthonyy232/ModernLrcParser/checks.yml?style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Anthonyy232/ModernLrcParser?style=flat-square" alt="License"></a>
-</p>
-
-<p align="center">
   <a href="https://www.nuget.org/packages/ModernLrc"><b>Get ModernLrc on NuGet</b></a>
   &nbsp;·&nbsp;
   <a href="https://anthonyy232.github.io/ModernLrcParser/"><b>Website</b></a>
 </p>
-
-ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It reads plain and Enhanced LRC, reports malformed input as diagnostics instead of throwing, looks up the line for a playback position, and writes documents back out. It is Native AOT compatible, trim-safe, and has no dependencies outside the BCL.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-parse-dark.png">
@@ -39,6 +30,8 @@ ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It r
 </picture>
 
 ## Quick start
+
+ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It reads plain and Enhanced LRC, reports malformed input as diagnostics instead of throwing, looks up the line for a playback position, and writes documents back out. It is Native AOT compatible, trim-safe, and has no dependencies outside the BCL.
 
 ```csharp
 using ModernLrc;

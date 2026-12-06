@@ -44,6 +44,7 @@ A .NET library that parses, edits and writes `.lrc` lyrics files, kept Native AO
 ## Docs
 
 - README is for users: what it does, how to get it, how to use it. No internals, no agent instructions.
+- The website in `site/` says what the README says; keep them in step.
 - This file is for agents: only what can't be found quickly in the code.
 - No meta docs in the repo (notes, audits, plans, reports).
 - Generated images are built from the orphan `media` branch; its README has the steps.

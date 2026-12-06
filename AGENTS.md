@@ -2,6 +2,15 @@
 
 A .NET library that parses, edits and writes `.lrc` lyrics files, kept Native AOT and trim compatible. It reaches users as the `ModernLrc` package on nuget.org, with a landing page and docs on GitHub Pages. The repo is `ModernLrcParser`; the product name everywhere else is ModernLrc.
 
+## Building
+
+You need the .NET 11 SDK.
+
+```sh
+dotnet build -c Release
+dotnet test -c Release
+```
+
 ## Code
 
 - Simple and direct. No speculative abstractions, options or extension points.
@@ -43,9 +52,10 @@ A .NET library that parses, edits and writes `.lrc` lyrics files, kept Native AO
 
 ## Docs
 
-- README is for users: what it does, how to get it, how to use it. No internals, no agent instructions.
+- README is for users: what it does, how to get it, how to use it. No building, contributing, internals or agent instructions; those live here.
 - The website in `site/` says what the README says; keep them in step.
-- This file is for agents: only what can't be found quickly in the code.
+- This file is for developers and agents: how to build, and what can't be found quickly in the code.
+- Each project stands alone: never mention, link or depend on the owner's other projects except as an ordinary published package.
 - No meta docs in the repo (notes, audits, plans, reports).
 - Generated images are built from the orphan `media` branch; its README has the steps.
 

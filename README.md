@@ -160,22 +160,9 @@ dotnet add package ModernLrc
 
 Requires .NET 10 or later.
 
-## Building from source
+## Feedback
 
-You need the .NET 11 SDK.
-
-```sh
-git clone https://github.com/Anthonyy232/ModernLrcParser.git
-cd ModernLrcParser
-dotnet build -c Release
-dotnet test -c Release
-```
-
-## Contributing
-
-Contributions are welcome. Report bugs in [issues](https://github.com/Anthonyy232/ModernLrcParser/issues), suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrcParser/discussions), and read [AGENTS.md](AGENTS.md) before opening a pull request.
-
-If ModernLrc is useful to you, you can support it through [GitHub Sponsors](https://github.com/sponsors/Anthonyy232).
+Report bugs in [issues](https://github.com/Anthonyy232/ModernLrcParser/issues) and suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrcParser/discussions).
 
 ## License
 

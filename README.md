@@ -20,16 +20,14 @@
 
 ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It reads plain and Enhanced LRC, reports malformed input as diagnostics instead of throwing, looks up the line for a playback position, and writes documents back out. It is Native AOT compatible, trim-safe, and has no dependencies outside the BCL.
 
-The code in the panels below was compiled and run against the library; the output shown is what it printed.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-parse-dark.png">
   <img src=".github/readme/feature-parse-light.png" alt="01. Text in, typed lines out. LrcParser.Parse on five lines of LRC prints the title and artist, then four timed lines: the line with two timestamps appears twice.">
 </picture>
 
-`LrcParser.Parse` returns the document and the diagnostics reported while parsing. It takes a `string`, `ReadOnlySpan<char>`, `ReadOnlyMemory<char>`, `TextReader`, bytes, a `Stream` or a file path, sync and async. Byte input is decoded by BOM, then as UTF-8, then with a fallback you choose (Latin-1 by default).
+`LrcParser.Parse` returns the document and the diagnostics reported while parsing. It reads strings, spans, readers, bytes, streams and files, sync and async, and detects the encoding of byte input.
 
-Malformed input doesn't throw. Each problem gets a stable code (`LRC0001`–`LRC0099`), a severity and a line and column, and parsing carries on:
+Malformed input doesn't throw. Each problem gets a stable code, a severity and a line and column, and parsing carries on:
 
 ```csharp
 var result = LrcParser.Parse("""
@@ -71,9 +69,7 @@ Walaoke `M:`, `F:` and `D:` markers apply to their line and every line after it 
   <img src=".github/readme/feature-roundtrip-light.png" alt="04. Out as it came in. A parsed document is shifted by 1.5 seconds and written back with its offset tag, grouped timestamps, voice marker and word timing; parsing the output gives an equal document, within the documented round-trip limits.">
 </picture>
 
-Documents are immutable records. Edit one with `LrcDocumentBuilder` or a `with` expression, then write it to a string, `TextWriter`, `Stream`, `IBufferWriter<char>` or `IBufferWriter<byte>`, a fixed span (`TryWrite`), or a file (written atomically).
-
-Writing a document with the default options and parsing it again gives an equal document, keeping the original `[offset:N]` tag. Timestamps are written as `mm:ss.xx` by default, so millisecond timestamps need `TimestampPrecision = LrcTimestampPrecision.Milliseconds` to survive; [Round trips](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips) lists the other limits. `LrcWriter.ValidateForWrite` reports voice changes that can't be written back.
+Documents are immutable records. Edit one with `LrcDocumentBuilder` or a `with` expression, then write it to a string, writer, stream, buffer or file. Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips): timestamps are written as `mm:ss.xx` unless you ask for milliseconds.
 
 ## Install
 
@@ -81,7 +77,7 @@ Writing a document with the default options and parsing it again gives an equal 
 dotnet add package ModernLrc
 ```
 
-Requires a project targeting .NET 10 or later. The package has builds for `net10.0` and `net11.0`.
+Requires .NET 10 or later.
 
 ## Quick start
 
@@ -119,19 +115,8 @@ string lrc = LrcWriter.Write(doc);
 
 ## Good to know
 
-- Timestamps are kept as written. `[offset:N]` goes to `Metadata.Offset`, and `GetEffectiveTime`, `FindLineAt` and `LinesInRange` apply it. See [Playback](https://anthonyy232.github.io/ModernLrcParser/articles/playback.html).
-- Byte input with no BOM that isn't valid UTF-8 is decoded with `FallbackEncoding` (Latin-1 by default) and reported as `LRC0010`. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding`. See [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html).
+- Files that aren't UTF-8 and have no BOM are read as Latin-1. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding`. See [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html).
 - Lyric text is kept verbatim, including whitespace-only lines and trailing spaces. Filter them when you display lyrics.
-- Common non-standard forms such as `[00:01]`, `[00:01.500]`, `[1:02:33.45]`, `[01:23,45]` and an `eng||` language prefix are accepted with informational diagnostics. See the [diagnostics reference](https://anthonyy232.github.io/ModernLrcParser/articles/diagnostics-reference.html).
-
-## Documentation
-
-- [Getting started](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html)
-- [Playback](https://anthonyy232.github.io/ModernLrcParser/articles/playback.html)
-- [Diagnostics reference](https://anthonyy232.github.io/ModernLrcParser/articles/diagnostics-reference.html)
-- [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html)
-- [Options reference](https://anthonyy232.github.io/ModernLrcParser/articles/options.html)
-- [API reference](https://anthonyy232.github.io/ModernLrcParser/api/ModernLrc.html)
 
 ## Comparison
 
@@ -161,7 +146,7 @@ Mean time on synthetic basic LRC (Small ≈ 20 lines, Medium ≈ 200, Large ≈ 
 | Kfstorm.LrcParser 1.0.3          | — | — | — | (no write API) |
 | SharpLyrics 1.0.0.2 (archived)   | — | — | — | (no write API) |
 
-ModernLrc parses 1.3–1.4× faster than Opportunity.LrcParser, the next fastest, with about 5% more allocation. It writes 1.2–1.3× faster with about a third of the allocation.
+Inputs are in-memory strings of basic LRC, and each library is called through its simplest public entry point. Measured with BenchmarkDotNet on .NET 11, Windows 11 and an AMD Ryzen 7 9850X3D; absolute numbers vary by machine, so compare the ratios. The harness is in [`bench/ModernLrc.Benchmarks.Comparison`](bench/ModernLrc.Benchmarks.Comparison).
 
 ### Features
 
@@ -177,26 +162,15 @@ ModernLrc parses 1.3–1.4× faster than Opportunity.LrcParser, the next fastest
 | Structured diagnostics with line/column |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
 | Strict / lenient parse modes            |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
 | Round-trip parse → write → parse        |    ✓     |     ✓       |     ✓       |    ✗    |     ✗       |
-| Sync write API                          |    ✓     |     ✓       |     ✓       |    ✗    |     ✗       |
 | Async parse / write                     |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
 | Byte / `Stream` input + encoding detect |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
-| `IBufferWriter<byte/char>` output       |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
-| `TryParse` / `TryWrite` non-throwing    |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
-| Native AOT compatible                   |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
-| Trim-safe                               |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
+| Native AOT and trim compatible          |    ✓     |     ✗       |     ✗       |    ✗    |     ✗       |
 | Target framework                        | net10.0, net11.0 | netstandard1.0 | netstandard2.1 | portable PCL | netstandard2.0 |
 | Last release on NuGet                   |  2026-11 |  2018-04    |  2025-06    | 2015-06 | 2023-09 (archived) |
 
 ¹ SharpLyrics extracts word timing internally, but its public API only returns single-timestamp lines, and only from a file path.
 ² Opportunity.LrcParser has `LineWithSpeaker` for `Speaker: text`, not Walaoke `M:`/`F:`/`D:` markers carried across lines.
 ³ Opportunity.LrcParser collects parse exceptions in a list, without codes or severity.
-
-### Methodology
-
-- Inputs are `string` constants of basic LRC with an ID3 header, so no file I/O is timed. SharpLyrics only reads files, so its input is written to a temp file during setup.
-- Each library is called through its simplest public entry point, untuned. Write benchmarks start from the library's own parsed model, so only serialization is timed.
-- BenchmarkDotNet 0.16.0-preview.2, .NET 11.0.0, Windows 11, AMD Ryzen 7 9850X3D. Absolute numbers vary by machine; compare the ratios.
-- The harness is [`bench/ModernLrc.Benchmarks.Comparison`](bench/ModernLrc.Benchmarks.Comparison); run it with `dotnet run -c Release --project bench/ModernLrc.Benchmarks.Comparison -- --filter "*"`.
 
 ## Contributing
 

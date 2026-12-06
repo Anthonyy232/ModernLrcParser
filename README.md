@@ -13,9 +13,7 @@
 <p align="center">
   <a href="https://www.nuget.org/packages/ModernLrc"><b>Get ModernLrc on NuGet</b></a>
   &nbsp;·&nbsp;
-  <a href="https://anthonyy232.github.io/ModernLrcParser/"><b>Documentation</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://anthonyy232.github.io/ModernLrcParser/api/ModernLrc.html"><b>API reference</b></a>
+  <a href="https://anthonyy232.github.io/ModernLrcParser/"><b>Website</b></a>
 </p>
 
 ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It reads plain and Enhanced LRC, reports malformed input as diagnostics instead of throwing, looks up the line for a playback position, and writes documents back out. It is Native AOT compatible, trim-safe, and has no dependencies outside the BCL.
@@ -25,59 +23,20 @@ ModernLrc is a fast LRC (lyrics) parser and writer for .NET 10 and .NET 11. It r
   <img src=".github/readme/feature-parse-light.png" alt="01. Text in, typed lines out. LrcParser.Parse on five lines of LRC prints the title and artist, then four timed lines: the line with two timestamps appears twice.">
 </picture>
 
-`LrcParser.Parse` returns the document and the diagnostics reported while parsing. It reads strings, spans, readers, bytes, streams and files, sync and async, and detects the encoding of byte input.
-
-Malformed input doesn't throw. Each problem gets a stable code, a severity and a line and column, and parsing carries on:
-
-```csharp
-var result = LrcParser.Parse("""
-    [00:12]Paper lanterns on the water
-    [0x:17.40]Drifting where the river bends
-    [00:23.10]Carry me home
-    """);
-
-Console.WriteLine($"{result.Document.Lines.Count} lines, errors: {result.HasErrors}");
-foreach (var d in result.Diagnostics)
-    Console.WriteLine($"{d.Code} {d.Severity} L{d.Line}:C{d.Column} {d.Message}");
-```
-
-```text
-2 lines, errors: True
-LRC0030 Info L1:C1 Non-standard timestamp variant '[00:12]' accepted.
-LRC0002 Error L2:C1 '[0x:17.40]' is not a valid timestamp.
-LRC0050 Info L2:C11 Free text without timestamp dropped.
-```
-
-`LrcStrictness.Strict` throws on the first error instead. Every code is listed in the [diagnostics reference](https://anthonyy232.github.io/ModernLrcParser/articles/diagnostics-reference.html).
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-karaoke-dark.png">
   <img src=".github/readme/feature-karaoke-light.png" alt="02. Karaoke, word by word. FindLineAt returns the enhanced line at 24 seconds; of its three words, Carry and me are marked sung and home is not.">
 </picture>
-
-A line with `<mm:ss.xx>` word timing parses to an `LrcEnhancedLine` with one `LrcWord` per word. `FindLineAt` is a binary search for the line at a playback position, and `LinesInRange` returns the lines coming up. Both apply the file's `[offset:N]`. See [Playback](https://anthonyy232.github.io/ModernLrcParser/articles/playback.html).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-duet-dark.png">
   <img src=".github/readme/feature-duet-light.png" alt="03. Duets keep their voices. Four lines with M, F and D markers print as Male, Male, Female and Duet: the unmarked second line inherits Male.">
 </picture>
 
-Walaoke `M:`, `F:` and `D:` markers apply to their line and every line after it until the next marker. Each line's `EffectiveVoice` is already resolved, so a player can colour lines without tracking state.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-roundtrip-dark.png">
-  <img src=".github/readme/feature-roundtrip-light.png" alt="04. Out as it came in. A parsed document is shifted by 1.5 seconds and written back with its offset tag, grouped timestamps, voice marker and word timing; parsing the output gives an equal document, within the documented round-trip limits.">
+  <img src=".github/readme/feature-roundtrip-light.png" alt="04. Out as it came in. A parsed document is shifted by 1.5 seconds and written back with its offset tag, grouped timestamps, voice marker and word timing; parsing the output gives an equal document.">
 </picture>
-
-Documents are immutable records. Edit one with `LrcDocumentBuilder` or a `with` expression, then write it to a string, writer, stream, buffer or file. Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips): timestamps are written as `mm:ss.xx` unless you ask for milliseconds.
-
-## Install
-
-```sh
-dotnet add package ModernLrc
-```
-
-Requires .NET 10 or later.
 
 ## Quick start
 
@@ -98,6 +57,31 @@ var doc = new LrcDocumentBuilder()
 string lrc = LrcWriter.Write(doc);
 ```
 
+`LrcParser.Parse` reads strings, spans, readers, bytes, streams and files, sync and async, and detects the encoding of byte input. Malformed input doesn't throw: each problem gets a stable code, a severity and a line and column, and parsing carries on.
+
+```csharp
+var result = LrcParser.Parse("""
+    [00:12]Paper lanterns on the water
+    [0x:17.40]Drifting where the river bends
+    [00:23.10]Carry me home
+    """);
+
+Console.WriteLine($"{result.Document.Lines.Count} lines, errors: {result.HasErrors}");
+foreach (var d in result.Diagnostics)
+    Console.WriteLine($"{d.Code} {d.Severity} L{d.Line}:C{d.Column} {d.Message}");
+```
+
+```text
+2 lines, errors: True
+LRC0030 Info L1:C1 Non-standard timestamp variant '[00:12]' accepted.
+LRC0002 Error L2:C1 '[0x:17.40]' is not a valid timestamp.
+LRC0050 Info L2:C11 Free text without timestamp dropped.
+```
+
+`LrcStrictness.Strict` throws on the first error instead. Every code is in the [diagnostics reference](https://anthonyy232.github.io/ModernLrcParser/articles/diagnostics-reference.html).
+
+For playback, `FindLineAt` finds the line at a position and `LinesInRange` the lines coming up; both apply the file's `[offset:N]`, and each line's `EffectiveVoice` is already resolved. Documents are immutable: edit one with `LrcDocumentBuilder` or a `with` expression. Writing a document and parsing it again gives an equal document, within the [round-trip limits](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html#round-trips).
+
 [Getting started](https://anthonyy232.github.io/ModernLrcParser/articles/getting-started.html) walks through parsing, editing, writing and async use.
 
 ## Supported LRC
@@ -113,10 +97,7 @@ string lrc = LrcWriter.Write(doc);
 | Non-standard timestamps | `[00:01]` `[00:01.500]` `[1:02:33.45]` `[01:23,45]` | Accepted, with an informational diagnostic |
 | ID3 language prefix | `eng\|\|[00:01.00]text` | Prefix removed, with an informational diagnostic |
 
-## Good to know
-
-- Files that aren't UTF-8 and have no BOM are read as Latin-1. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding`. See [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html).
-- Lyric text is kept verbatim, including whitespace-only lines and trailing spaces. Filter them when you display lyrics.
+Files that aren't UTF-8 and have no BOM are read as Latin-1. Legacy encodings such as Shift-JIS or GBK aren't detected: set `LrcParseOptions.Encoding` (see [Encoding pipeline](https://anthonyy232.github.io/ModernLrcParser/articles/encoding-pipeline.html)).
 
 ## Comparison
 
@@ -172,9 +153,28 @@ Inputs are in-memory strings of basic LRC, and each library is called through it
 ² Opportunity.LrcParser has `LineWithSpeaker` for `Speaker: text`, not Walaoke `M:`/`F:`/`D:` markers carried across lines.
 ³ Opportunity.LrcParser collects parse exceptions in a list, without codes or severity.
 
+## Install
+
+```sh
+dotnet add package ModernLrc
+```
+
+Requires .NET 10 or later.
+
+## Building from source
+
+You need the .NET 11 SDK.
+
+```sh
+git clone https://github.com/Anthonyy232/ModernLrcParser.git
+cd ModernLrcParser
+dotnet build -c Release
+dotnet test -c Release
+```
+
 ## Contributing
 
-Contributions are welcome. Report bugs in [issues](https://github.com/Anthonyy232/ModernLrcParser/issues), suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrcParser/discussions). Changes are made with coding agents; point yours at [AGENTS.md](AGENTS.md) and open a pull request.
+Contributions are welcome. Report bugs in [issues](https://github.com/Anthonyy232/ModernLrcParser/issues), suggest features in [Discussions](https://github.com/Anthonyy232/ModernLrcParser/discussions), and read [AGENTS.md](AGENTS.md) before opening a pull request.
 
 If ModernLrc is useful to you, you can support it through [GitHub Sponsors](https://github.com/sponsors/Anthonyy232).
 
@@ -182,6 +182,6 @@ If ModernLrc is useful to you, you can support it through [GitHub Sponsors](http
 
 Copyright (c) 2026 Anthony La.
 
-ModernLrc is free software, licensed under the [GNU General Public License v3.0](LICENSE) only, and comes with no warranty. Versions up to 2.0.2 were released under the MIT License and stay available under it.
+ModernLrc is free software, licensed under the [GNU General Public License v3.0](LICENSE) only, and comes with no warranty. Versions up to 2.0.2 were released under the MIT License.
 
 [Nagi](https://github.com/Anthonyy232/Nagi), a music player for Windows, uses ModernLrc for its synced lyrics.

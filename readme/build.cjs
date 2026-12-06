@@ -3,7 +3,7 @@
 // headlines and copy from <checkout>/site/index.html.
 const fs = require('fs');
 const path = require('path');
-const { svg, render } = require('../shared.cjs');
+const { svg, render } = require('../lib.cjs');
 
 const checkout = process.argv[2];
 const input = name => fs.readFileSync(path.join(__dirname, 'inputs', name), 'utf8').replace(/\n$/, '');
@@ -32,7 +32,7 @@ const [, heroTitle] = site.match(/<h1>([\s\S]*?)<\/h1>/);
 const [, heroText] = site.match(/<p class="lede">([\s\S]*?)<\/p>/);
 
 // Layout numbers shared by every project: card radius 28, stage radius 20 and 28 from the card, product centred
-// in the stage with at least 40 clear on every side (checked in shared.cjs).
+// in the stage with at least 40 clear on every side (checked in lib.cjs).
 const theme = dark => `<style>
   :root { --bg: ${dark ? '#171614' : '#f5f3ee'}; --ink: ${dark ? '#edeae3' : '#1c1b18'}; --muted: ${dark ? '#a09b90' : '#615d55'};
     --accent: ${dark ? '#ff8a5c' : '#c2410c'}; --paper: ${dark ? '#211f1c' : '#fffefb'}; --term: ${dark ? '#0e0d0c' : '#1c1b18'};

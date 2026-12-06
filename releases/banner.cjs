@@ -2,7 +2,7 @@
 // With a version it records the highlight in banners.json and draws that banner; without, it redraws them all.
 const fs = require('fs');
 const path = require('path');
-const { svg, render } = require('../shared.cjs');
+const { svg, render } = require('../lib.cjs');
 
 const [checkout, version, highlight] = process.argv.slice(2);
 const file = path.join(__dirname, 'banners.json');

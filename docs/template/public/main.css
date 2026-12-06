@@ -1,4 +1,4 @@
-/* Brings the DocFX modern template in line with site/site.css. */
+/* Brings the DocFX modern template in line with site/style.css. */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 :root, [data-bs-theme='light'] {

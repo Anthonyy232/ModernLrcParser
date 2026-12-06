@@ -63,16 +63,16 @@
         <p><a href="articles/diagnostics-reference.html">Diagnostics reference</a></p>
       </div>
       <div class="stage">
-        <figure class="win "><figcaption>Program.cs</figcaption><pre tabindex="0"><code><span class="k">var</span> result = <span class="t">LrcParser</span>.Parse(<span class="s">"""
+        <figure class="win "><figcaption>Program.cs</figcaption><pre tabindex="0"><code><span class="k">var</span> doc = <span class="t">LrcParser</span>.Parse(<span class="s">"""
     [ti:Paper Lanterns]
     [ar:The Tide Pools]
     [00:12.00]Paper lanterns on the water
     [00:17.40]Drifting where the river bends
     [00:23.10][01:04.60]Carry me home
-    """</span>);
+    """</span>).Document;
 
-<span class="k">var</span> doc = result.Document;
-<span class="t">Console</span>.WriteLine(<span class="s">$"{doc.Metadata.Title} by {doc.Metadata.Artist}"</span>);
+<span class="k">var</span> meta = doc.Metadata;
+<span class="t">Console</span>.WriteLine(<span class="s">$"{meta.Title} by {meta.Artist}"</span>);
 <span class="k">foreach</span> (<span class="k">var</span> line <span class="k">in</span> doc.Lines)
     <span class="t">Console</span>.WriteLine(<span class="s">$"{line.Timestamp}  {line.GetText()}"</span>);</code></pre></figure>
         <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code>Paper Lanterns by The Tide Pools
@@ -96,16 +96,16 @@
     """</span>).Document;
 
 <span class="k">var</span> now = <span class="t">TimeSpan</span>.FromSeconds(24);
-<span class="k">if</span> (doc.FindLineAt(now) <span class="k">is</span> <span class="t">LrcEnhancedLine</span> line)
-    <span class="k">foreach</span> (<span class="k">var</span> word <span class="k">in</span> line.Words)
-    {
-        <span class="k">var</span> at = doc.GetEffectiveTime(word.Timestamp);
-        <span class="k">string</span> state = at &lt;= now ? <span class="s">"sung"</span> : <span class="s">""</span>;
-        <span class="t">Console</span>.WriteLine(<span class="s">$"{word.Timestamp}  {word.Text,-6} {state}"</span>);
-    }</code></pre></figure>
-        <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code>00:23.10  Carry  <mark>sung</mark>
-00:23.80  me     <mark>sung</mark>
-00:24.30  home   </code></pre></figure>
+<span class="k">var</span> line = (<span class="t">LrcEnhancedLine</span>)doc.FindLineAt(now)!;
+<span class="k">foreach</span> (<span class="k">var</span> word <span class="k">in</span> line.Words)
+{
+    <span class="k">var</span> at = doc.GetEffectiveTime(word.Timestamp);
+    <span class="k">string</span> state = at &lt;= now ? <span class="s">"sung"</span> : <span class="s">""</span>;
+    <span class="t">Console</span>.WriteLine(<span class="s">$"{word.Timestamp} {word.Text,-6}{state}"</span>);
+}</code></pre></figure>
+        <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code>00:23.10 Carry <mark>sung</mark>
+00:23.80 me    <mark>sung</mark>
+00:24.30 home  </code></pre></figure>
       </div>
     </section>
 
@@ -125,7 +125,10 @@
     """</span>).Document;
 
 <span class="k">foreach</span> (<span class="k">var</span> line <span class="k">in</span> doc.Lines)
-    <span class="t">Console</span>.WriteLine(<span class="s">$"{line.EffectiveVoice,-7} {line.GetText()}"</span>);</code></pre></figure>
+{
+    <span class="k">var</span> voice = line.EffectiveVoice;
+    <span class="t">Console</span>.WriteLine(<span class="s">$"{voice,-7} {line.GetText()}"</span>);
+}</code></pre></figure>
         <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code><mark>Male</mark>    I kept the porch light on
 <mark>Male</mark>    All through the winter
 <mark>Female</mark>  I saw it from the road
@@ -142,24 +145,19 @@
       </div>
       <div class="stage">
         <figure class="win "><figcaption>Program.cs</figcaption><pre tabindex="0"><code><span class="k">var</span> doc = <span class="t">LrcParser</span>.Parse(<span class="s">"""
-    [ti:Paper Lanterns]
     [offset:250]
-    [00:12.00]Paper lanterns on the water
     [00:23.10][01:04.60]F: Carry me home
     [01:10.00]&lt;01:10.00>Carry &lt;01:10.70>me &lt;01:11.20>home
     """</span>).Document;
 
 <span class="k">var</span> shifted = <span class="k">new</span> <span class="t">LrcDocumentBuilder</span>(doc)
-    .ShiftAll(<span class="t">TimeSpan</span>.FromSeconds(1.5))
-    .Build();
+    .ShiftAll(<span class="t">TimeSpan</span>.FromSeconds(1.5)).Build();
 
 <span class="k">string</span> lrc = <span class="t">LrcWriter</span>.Write(shifted);
 <span class="t">Console</span>.Write(lrc);
 <span class="t">Console</span>.WriteLine(<span class="t">LrcParser</span>.Parse(lrc).Document == shifted);</code></pre></figure>
-        <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code>[ti:Paper Lanterns]
-[offset:250]
+        <figure class="win out"><figcaption>output</figcaption><pre tabindex="0"><code>[offset:250]
 
-[00:13.50]Paper lanterns on the water
 [00:24.60][01:06.10]F: Carry me home
 [01:11.50]&lt;01:11.50>Carry &lt;01:12.20>me &lt;01:12.70>home
 <mark>True</mark></code></pre></figure>

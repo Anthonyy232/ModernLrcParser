@@ -21,6 +21,9 @@
 
   <ItemGroup>
     <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\ModernLrc\README.md" Link="README.package.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\docs\articles\diagnostics-reference.md" Link="diagnostics-reference.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

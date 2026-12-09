@@ -20,8 +20,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      COMMIT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      PR_TITLE: ${{ github.actor != 'dependabot[bot]' && github.event.pull_request.title || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # tags and history for the release-relative checks below and check-commits
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
@@ -41,6 +47,14 @@ jobs:
       - name: Format
         if: runner.os == 'Linux'
         run: dotnet format ModernLrc.sln --verify-no-changes --no-restore
+
+      - name: API compatible with the last release
+        if: runner.os == 'Linux'
+        run: dotnet pack src/ModernLrc/ModernLrc.csproj -c Release --no-build -o nupkg
+
+      - name: Released docs pages still exist, as a page or a redirect
+        if: runner.os == 'Linux'
+        run: git ls-tree -r --name-only "$(git describe --tags --abbrev=0)" docs/articles | xargs ls > /dev/null
 
       - name: AOT publish + smoke
         shell: bash

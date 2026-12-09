@@ -1,3 +1,4 @@
+# nuget.org trusts this workflow by its file name: renaming it breaks publishing.
 name: Release
 
 on:
@@ -65,8 +66,21 @@ jobs:
       # A pushed package can't be taken back, so stop before it if the release can't finish.
       - name: Check the tag matches the package and a draft release exists
         run: |
-          test -f "nupkg/ModernLrc.${GITHUB_REF_NAME#v}.nupkg"
-          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
+          test -f "nupkg/ModernLrc.${GITHUB_REF_NAME#v}.nupkg" || { echo "::error::tag $GITHUB_REF_NAME does not match the package version"; exit 1; }
+          test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true || { echo "::error::draft the release for $GITHUB_REF_NAME before pushing the tag"; exit 1; }
+
+      - name: Check the draft's title and notes
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          name="${GITHUB_REPOSITORY#*/} ${GITHUB_REF_NAME#v}"
+          banner="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/media/releases/$GITHUB_REF_NAME.png"
+          gh release view "$GITHUB_REF_NAME" --json name,body --jq '.name, .body' | tr -d '\r' > release.md
+          sed -n 1p release.md | grep -qx "$name" || fail "the title is '$name'"
+          sed -n 2p release.md | grep -qF "]($banner)" || fail "the notes open with the banner, $banner"
+          grep -qxE '### (New|Improved|Fixed)' release.md || fail "the changes go under ### New, ### Improved or ### Fixed, one line each, written for users"
+          if grep -E '^#{1,6} ' release.md | grep -qvxE '### (New|Improved|Fixed)'; then fail "the only headings are ### New, ### Improved and ### Fixed"; fi
+          grep -q '^\*\*Install:\*\* ' release.md || fail "an **Install:** line follows the changes"
+          grep -q '^\*\*Full changelog:\*\* ' release.md || fail "the notes end with a **Full changelog:** line"
 
       # Trusted publishing: exchanges the job's OIDC token for a short-lived NuGet key.
       - name: NuGet login

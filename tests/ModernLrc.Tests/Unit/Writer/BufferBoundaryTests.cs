@@ -4,16 +4,8 @@ using ModernLrc;
 
 namespace ModernLrc.Tests.Unit.Writer;
 
-/// <summary>The <see cref="IBufferWriter{T}"/> contract guarantees only "<i>at least</i>
-/// the requested size" — a conforming implementation may return spans at exactly that size.
-/// These tests pin the writer's behaviour against the contract minimum: a custom writer that
-/// hands back single-element spans, exercising every internal buffer-lease boundary including
-/// the boundary that would split a CRLF into two leases.</summary>
 public sealed class BufferBoundaryTests
 {
-    /// <summary>Returns spans at exactly the requested size (or 1 when no hint), so every
-    /// renderer append crosses a buffer boundary. Built-in writers like
-    /// <see cref="ArrayBufferWriter{T}"/> over-allocate and would not exercise this path.</summary>
     private sealed class MinSpanBufferWriter<T> : IBufferWriter<T>
     {
         private T[] _buffer = [];

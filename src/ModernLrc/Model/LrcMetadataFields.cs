@@ -3,11 +3,8 @@ using F = ModernLrc.Model.LrcMetadataField;
 
 namespace ModernLrc.Model;
 
-/// <summary>A known ID tag, i.e. one with a typed <see cref="LrcMetadata"/> property.</summary>
 internal enum LrcMetadataField { Title, Artist, Album, Author, Lyricist, Length, CreatedBy, Offset, Tool, Version }
 
-/// <summary>Key mapping, parsing and formatting for the known ID tags, shared by the parser,
-/// the builder and the writer so all three agree.</summary>
 internal static class LrcMetadataFields
 {
     public const int Count = 10;
@@ -144,7 +141,6 @@ internal static class LrcMetadataFields
             int count = 0;
             foreach (var (key, field) in CanonicalOrder)
             {
-                // With no raw tags, "agreeing" means the typed value is unset.
                 if (!rawAgrees[(int)field] && Format(m, field) is { } value)
                     tags[count++] = new LrcTag(key, value);
             }
@@ -158,7 +154,6 @@ internal static class LrcMetadataFields
             written = tags.AsSpan(0, count);
         }
 
-        // OrderBy is stable, so repeated keys keep their order.
         return ordering == LrcMetadataOrdering.Alphabetical
             ? written.ToArray().OrderBy(static t => t.Key, StringComparer.Ordinal).ToArray()
             : written;

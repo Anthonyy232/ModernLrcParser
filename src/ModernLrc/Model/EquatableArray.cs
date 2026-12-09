@@ -16,7 +16,7 @@ public readonly struct EquatableArray<T> :
     private readonly ImmutableArray<T> _items;
 
     /// <summary>Empty array singleton.</summary>
-#pragma warning disable CA1000 // Mirrors ImmutableArray<T>.Empty.
+#pragma warning disable CA1000
     public static EquatableArray<T> Empty { get; } = new(ImmutableArray<T>.Empty);
 #pragma warning restore CA1000
 
@@ -24,7 +24,6 @@ public readonly struct EquatableArray<T> :
     public EquatableArray(ImmutableArray<T> items)
         => _items = items.IsDefault ? ImmutableArray<T>.Empty : items;
 
-    /// <summary><c>default(EquatableArray&lt;T&gt;)</c> reads as empty.</summary>
     private ImmutableArray<T> Items => _items.IsDefault ? ImmutableArray<T>.Empty : _items;
 
     /// <inheritdoc />

@@ -26,7 +26,6 @@ public static partial class LrcWriter
             else if (lastEmitted != LrcVoice.Default)
             {
                 // Walaoke has no "clear voice" marker, so this transition is unrepresentable.
-                // lastEmitted stays as is: a re-parse would still see the previous voice.
                 builder.Add(new LrcDiagnostic
                 {
                     Severity = LrcDiagnosticSeverity.Warning,

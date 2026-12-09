@@ -8,9 +8,6 @@ internal static class EncodingDetector
 {
     private static readonly Encoding[] BomEncodings = [Encoding.UTF8, Encoding.Unicode, Encoding.BigEndianUnicode];
 
-    /// <summary>Detect input encoding via BOM → caller override → UTF-8 validation → fallback.
-    /// Returns the decoded string (or throws <see cref="LrcParseException"/> when encoding cannot be resolved).</summary>
-    /// <remarks>A BOM beats <see cref="LrcParseOptions.Encoding"/>, as in <see cref="System.IO.StreamReader"/>.</remarks>
     public static string Decode(ReadOnlySpan<byte> input, LrcParseOptions options, LrcDiagnosticEmitter diag)
     {
         foreach (var encoding in BomEncodings)

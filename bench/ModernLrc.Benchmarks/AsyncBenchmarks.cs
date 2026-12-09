@@ -4,9 +4,6 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Async parse and write paths. In-memory streams only — no disk I/O so the
-/// numbers reflect overhead added by async machinery (state-machine, ConfigureAwait,
-/// ValueTask), not file-system noise.</summary>
 [MemoryDiagnoser]
 [CategoriesColumn]
 [BenchmarkCategory("Async")]

@@ -127,7 +127,6 @@ public sealed class LrcDocumentBuilder
         return this;
     }
 
-    /// <summary>Set a typed property and drop the raw tags it replaces.</summary>
     private LrcDocumentBuilder Set(LrcMetadataField field, object? value)
     {
         if (value is string text) ThrowIfUnwritable(text);
@@ -138,7 +137,6 @@ public sealed class LrcDocumentBuilder
 
     private static void ThrowIfUnwritable(string value)
     {
-        // The tag ends at the first ']' or line break.
         if (value.AsSpan().ContainsAny("]\r\n"))
             throw new ArgumentException("A tag value can't contain ']' or a line break.", nameof(value));
     }
@@ -187,7 +185,6 @@ public sealed class LrcDocumentBuilder
             throw new ArgumentException("At least one timestamp is required.", nameof(lineTimestamps));
         foreach (var w in words)
         {
-            // default(LrcWord) has a null Text.
             if (w.Text is null) throw new ArgumentException("LrcWord.Text cannot be null.", nameof(words));
         }
         var shared = EquatableArray.Create(words);
@@ -246,7 +243,6 @@ public sealed class LrcDocumentBuilder
     /// or the addition overflowed.</exception>
     public LrcDocumentBuilder ShiftAll(TimeSpan delta)
     {
-        // Shift into a new list and swap it in only on success, so a failure leaves the builder unchanged.
         List<LrcLine> shifted;
         try
         {

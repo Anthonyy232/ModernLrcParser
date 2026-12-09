@@ -49,7 +49,8 @@ public sealed record LrcParseOptions
     public Encoding? FallbackEncoding { get; init; } = System.Text.Encoding.Latin1;
 
     /// <summary>Cap on how many diagnostics will be emitted before <c>LRC0099</c> is raised
-    /// once and the rest are suppressed. Must be ≥ 0. Default 256.</summary>
+    /// once and the rest are suppressed. <c>0</c> suppresses every diagnostic, <c>LRC0099</c> included.
+    /// Must be ≥ 0. Default 256.</summary>
     public int MaxDiagnostics
     {
         get => _maxDiagnostics;

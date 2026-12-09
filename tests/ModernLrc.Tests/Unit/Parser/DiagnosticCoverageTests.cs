@@ -105,7 +105,6 @@ public sealed class DiagnosticCoverageTests
     [Fact]
     public void LRC0070_ImplausibleTimestamp_EmittedAsInfo()
     {
-        // 1500 minutes = 25 hours, past the default 24 h threshold.
         var result = LrcParser.Parse("[1500:00.00]way too late");
         result.Diagnostics.ShouldContain(d =>
             d.Code == LrcDiagnosticIds.ImplausibleTimestamp && d.Severity == LrcDiagnosticSeverity.Info);

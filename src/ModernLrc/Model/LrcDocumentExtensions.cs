@@ -51,7 +51,6 @@ public static class LrcDocumentExtensions
         var offset = doc.Metadata.Offset;
         int lo = 0, hi = lines.Count - 1;
 
-        // Binary search for the greatest index whose effective timestamp ≤ position.
         while (lo < hi)
         {
             int mid = lo + ((hi - lo + 1) / 2);

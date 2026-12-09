@@ -3,7 +3,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Tests.Unit.Model;
 
-/// <summary>Records holding <see cref="EquatableArray{T}"/> compare by content, all the way down.</summary>
 public sealed class RecordEqualityTests
 {
     private static LrcDocument BuildDoc()

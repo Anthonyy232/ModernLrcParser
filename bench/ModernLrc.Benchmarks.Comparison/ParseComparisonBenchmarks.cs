@@ -41,7 +41,6 @@ public class ParseComparisonBenchmarks
     [Benchmark]
     public object Lib_OpportunityLiu() => Lyrics.Parse(Input.Text);
 
-    // Reads files only
     [Benchmark]
     public object Lib_SharpLyrics() => LyricReader.GetLyrics(_tempFile);
 }

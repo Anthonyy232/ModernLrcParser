@@ -70,7 +70,6 @@ public sealed record LrcMetadata
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        // Raw tags are left out: stale ones must not change the hash.
         var hash = new HashCode();
         hash.Add(Title); hash.Add(Artist); hash.Add(Album); hash.Add(Author); hash.Add(Lyricist);
         hash.Add(CreatedBy); hash.Add(Tool); hash.Add(Version); hash.Add(Length); hash.Add(Offset);

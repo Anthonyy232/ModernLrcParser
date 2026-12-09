@@ -4,9 +4,6 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Write-path coverage: every public output shape × document size.
-/// Document shape fixed to <see cref="DocumentShape.Mixed"/> so all render branches
-/// (metadata, voice markers, enhanced word timing, multi-timestamp) are exercised.</summary>
 [MemoryDiagnoser]
 [CategoriesColumn]
 [BenchmarkCategory("Write")]
@@ -25,7 +22,6 @@ public class WriteBenchmarks
     {
         _doc = Sources.BuildDocument(LineCount, DocumentShape.Mixed);
         _estimatedSize = LrcWriter.Write(_doc).Length;
-        // TryWrite buffers — sized generously so the success path is measured.
         _charBuffer = new char[_estimatedSize * 2];
         _byteBuffer = new byte[_estimatedSize * 4];
     }

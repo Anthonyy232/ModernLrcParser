@@ -39,7 +39,6 @@ public static partial class LrcParser
         return Scan(input, options, new Internal.LrcDiagnosticEmitter(options));
     }
 
-    /// <summary>Run the scanner and apply the strict-mode throw. Shared by the char and byte entry points.</summary>
     private static LrcParseResult Scan(ReadOnlySpan<char> input, LrcParseOptions options, Internal.LrcDiagnosticEmitter emitter)
     {
         var result = new Internal.LrcScanner(input, options, emitter).Run();

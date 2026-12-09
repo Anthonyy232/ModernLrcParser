@@ -6,13 +6,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Tracks per-render cost of write-option variants that hit different code paths:
-/// <list type="bullet">
-///   <item>Alphabetical metadata ordering — exercises the <c>RentSortedNonTypedTags</c> ArrayPool sort path.</item>
-///   <item><see cref="LrcWriteOptions.CollapseIdenticalLines"/> — exercises the span-based run-collapse path.</item>
-///   <item><see cref="LrcWriteOptions.EmitByteOrderMark"/> — adds preamble emission to the byte path.</item>
-/// </list>
-/// All paths render to in-memory buffers; no I/O.</summary>
 [MemoryDiagnoser]
 [CategoriesColumn]
 [BenchmarkCategory("WriteOptions")]
@@ -31,8 +24,6 @@ public class WriteOptionsBenchmarks
     [GlobalSetup]
     public void Setup()
     {
-        // Document with several non-strongly-typed RawTags so the alphabetical sort
-        // path actually has work to do (otherwise the count==0 fast path runs).
         var baseDoc = Sources.BuildDocument(LineCount, DocumentShape.Mixed);
         _doc = baseDoc with
         {
@@ -47,7 +38,6 @@ public class WriteOptionsBenchmarks
             },
         };
 
-        // Document where many adjacent lines share text — exercises CollapseIdenticalLines.
         var builder = new LrcDocumentBuilder().WithTitle("Repeats");
         for (int i = 0; i < LineCount; i++)
             builder.AddLine(LrcTimestamp.FromMilliseconds(i * 1_000L), "chorus");

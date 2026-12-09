@@ -3,8 +3,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Hot inner-loop micro-benchmark for <see cref="LrcTimestamp.TryParse(ReadOnlySpan{char}, IFormatProvider, out LrcTimestamp)"/>.
-/// Each call should be sub-microsecond; tracked here to catch regressions in the parsing fast path.</summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("Timestamp")]
 public class TimestampBenchmarks
@@ -58,10 +56,6 @@ public class TimestampBenchmarks
         return ts;
     }
 
-    // ---- Formatting ----
-    // TryFormat is on the per-timestamp render hot path. Both char (CharBufferWriter)
-    // and UTF-8 (Utf8BufferWriter) overloads are measured because they take different
-    // code paths internally.
 
     private static readonly LrcTimestamp Sample = LrcTimestamp.FromMilliseconds(83_450);
 

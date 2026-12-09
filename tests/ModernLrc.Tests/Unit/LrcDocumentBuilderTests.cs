@@ -88,14 +88,12 @@ public sealed class LrcDocumentBuilderTests
     [Fact]
     public void WithRawTag_WhitespaceKey_Throws()
     {
-        // "[ :value]" would not parse back.
         Should.Throw<ArgumentException>(() => new LrcDocumentBuilder().WithRawTag("   ", "value"));
     }
 
     [Fact]
     public void AddEnhancedLine_DefaultWord_Throws()
     {
-        // default(LrcWord) has a null Text.
         LrcWord[] words = [default];
         Should.Throw<ArgumentException>(() =>
             new LrcDocumentBuilder().AddEnhancedLine(LrcTimestamp.Zero, (ReadOnlySpan<LrcWord>)words));
@@ -302,7 +300,6 @@ public sealed class LrcDocumentBuilderTests
         var d1 = b.Build();
         var d2 = b.Build();
         d1.ShouldBe(d2);
-        // Builder still in insertion order, not sorted.
         ((LrcPlainLine)b.GetLineAt(0)).Text.ShouldBe("b");
     }
 

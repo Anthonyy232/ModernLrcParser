@@ -3,11 +3,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Internal;
 
-/// <summary>
-/// Single render path used by every <see cref="LrcWriter"/> sink. Writes an
-/// <see cref="LrcDocument"/> into an <see cref="IBufferWriter{T}"/> of chars; byte sinks
-/// encode the result with <see cref="LrcWriteOptions.Encoding"/>.
-/// </summary>
 internal static class LrcSpanRenderer
 {
     public static void Render(LrcDocument document, IBufferWriter<char> writer, LrcWriteOptions options)
@@ -15,8 +10,6 @@ internal static class LrcSpanRenderer
         string lineEnding = ResolveLineEnding(options.LineEnding);
         var w = new CharBufferWriter(writer);
 
-        // Line endings go BETWEEN items; the trailing one is emitted once at the end,
-        // conditional on TrailingNewline.
         bool metaWritten = false;
         foreach (var tag in LrcMetadataFields.WrittenTags(document.Metadata, options.MetadataOrdering))
         {
@@ -29,7 +22,6 @@ internal static class LrcSpanRenderer
 
         if (metaWritten && linesWritten)
         {
-            // Terminate the final metadata tag, then a blank line before lyrics.
             w.Append(lineEnding);
             w.Append(lineEnding);
         }
@@ -52,8 +44,6 @@ internal static class LrcSpanRenderer
 
         var lines = document.Lines.AsSpan();
 
-        // With CollapseIdenticalLines, consecutive same-content lines are emitted as one
-        // [t1][t2]text group — the inverse of the parser's fan-out.
         int i = 0;
         while (i < lines.Length)
         {
@@ -116,8 +106,6 @@ internal static class LrcSpanRenderer
         _ => "\n",
     };
 
-    /// <summary>True when two consecutive lines carry identical content and voice — i.e. the
-    /// input was a <c>[t1][t2]text</c> group that the parser fanned out into separate lines.</summary>
     private static bool CanCollapse(LrcLine a, LrcLine b)
         => a.EffectiveVoice == b.EffectiveVoice && (a, b) switch
         {

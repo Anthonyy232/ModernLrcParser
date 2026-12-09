@@ -5,7 +5,6 @@ namespace ModernLrc.Tests.Unit.Parser;
 
 public sealed class StrictnessTests
 {
-    // "[bad]junk" — 'b' is alpha so it's treated as a malformed ID tag (LRC0003).
     [Fact]
     public void Strict_ThrowsOnFirstError()
     {

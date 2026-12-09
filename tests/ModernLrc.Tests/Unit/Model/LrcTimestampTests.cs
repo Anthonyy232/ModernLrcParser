@@ -89,7 +89,7 @@ public sealed class LrcTimestampTests
     [InlineData("-01:00.00")]
     [InlineData("01:60.00")]
     [InlineData("01:-1.00")]
-    [InlineData("99999999999:00.00")] // past the minutes cap, which guards tick overflow
+    [InlineData("99999999999:00.00")]
     public void TryParse_InvalidFormats_ReturnsFalse(string input)
     {
         LrcTimestamp.TryParse(input, null, out _).ShouldBeFalse();

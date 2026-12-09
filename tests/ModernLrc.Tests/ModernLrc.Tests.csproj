@@ -26,4 +26,9 @@
     <None Include="..\..\docs\articles\diagnostics-reference.md" Link="diagnostics-reference.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- The commit rules, replayed over the branch once per build. Through git, for its sh. -->
+  <Target Name="CheckCommits" AfterTargets="Build" Condition="'$(IsCrossTargetingBuild)' == 'true' and Exists('$(MSBuildThisFileDirectory)..\..\.git')">
+    <Exec Command="git -c alias.x=&quot;!sh .githooks/check-commits&quot; x" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />
+  </Target>
+
 </Project>

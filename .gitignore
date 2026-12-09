@@ -1,4 +1,3 @@
-# ----- .NET build outputs -----
 [Bb]in/
 [Oo]bj/
 [Oo]ut/
@@ -14,11 +13,9 @@ publish/
 *.vspscc
 *.vssscc
 
-# ----- BenchmarkDotNet -----
 BenchmarkDotNet.Artifacts/
 [Bb]enchmark[Dd]ot[Nn]et.[Aa]rtifacts/
 
-# ----- Test outputs / coverage -----
 [Tt]est[Rr]esults/
 [Cc]overage*/
 *.coverage
@@ -30,7 +27,6 @@ BenchmarkDotNet.Artifacts/
 *.NCrunchSolution
 _NCrunch_*
 
-# ----- IDE / editor -----
 .vs/
 .vscode/
 .idea/
@@ -49,12 +45,10 @@ _NCrunch_*
 *.orig
 *.rej
 
-# ReSharper / Rider
 _ReSharper*/
 *.[Rr]e[Ss]harper
 *.DotSettings.user
 
-# ----- NuGet -----
 *.nupkg
 *.snupkg
 .nuget/
@@ -65,14 +59,12 @@ project.assets.json
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
 
-# ----- Tooling caches -----
 .sonarqube/
 .stryker-tmp/
 StrykerOutput/
 .codecov/
 coverage/
 
-# ----- AOT / native build -----
 *.pdb
 *.ilk
 *.obj
@@ -81,24 +73,20 @@ coverage/
 *.exp
 *.lib
 
-# ----- Generated source -----
 *.g.cs
 *.generated.cs
 
-# ----- OS junk -----
 .DS_Store
 Thumbs.db
 desktop.ini
 ehthumbs.db
 $RECYCLE.BIN/
 
-# ----- Logs / temps -----
 *.log
 *.tmp
 *.temp
 *.bak
 
-# ----- Documentation builds -----
 docs/_site/
 docs/api/
 DocFx/_site/

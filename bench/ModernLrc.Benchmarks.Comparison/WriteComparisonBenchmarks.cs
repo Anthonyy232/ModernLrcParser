@@ -5,8 +5,6 @@ using KaraokeLrcParser = LrcParser.Parser.Lrc.LrcParser;
 
 namespace ModernLrc.Benchmarks.Comparison;
 
-// Only libraries with a serialize-to-string API are included.
-// Kfstorm and SharpLyrics are read-only; absence here is the answer.
 [MemoryDiagnoser]
 public class WriteComparisonBenchmarks
 {

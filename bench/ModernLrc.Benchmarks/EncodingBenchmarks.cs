@@ -4,8 +4,6 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Encoding pipeline cost: BOM detection vs forced encoding vs UTF-8 fast path.
-/// Same logical content (100 mixed-shape lines), different byte representations.</summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("Encoding")]
 public class EncodingBenchmarks

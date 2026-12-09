@@ -7,11 +7,8 @@ namespace ModernLrc.Benchmarks;
 
 public enum DocumentShape
 {
-    /// <summary>Plain <c>[mm:ss.xx]text</c> lines only — minimal feature set.</summary>
     Simple,
 
-    /// <summary>Full feature set: metadata block, offset, voice markers (F/M),
-    /// multi-timestamp lines, and Enhanced LRC word timing every Nth line.</summary>
     Mixed,
 }
 
@@ -33,10 +30,6 @@ internal static class Sources
             return builder.Build();
         }
 
-        // Mixed shape distribution:
-        //   - voice rotates Default → Female → Male every line (exercises voice tracker)
-        //   - every 5th line uses Enhanced LRC word timing (exercises <...> render path)
-        //   - every 7th line uses two timestamps for the same text (exercises multi-timestamp)
         for (int i = 0; i < lineCount; i++)
         {
             long t = i * 1_000L;
@@ -92,8 +85,6 @@ internal static class Sources
         return result;
     }
 
-    /// <summary>Build text with N% of lines deliberately malformed — exercises the
-    /// recovery / diagnostic emission path.</summary>
     public static string BuildErrorRichText(int lineCount, int badLineEveryNth)
     {
         var sb = new StringBuilder(lineCount * 32);
@@ -105,7 +96,6 @@ internal static class Sources
             var inv = CultureInfo.InvariantCulture;
             if (i % badLineEveryNth == 0)
             {
-                // Mix of recoverable variants: missing bracket, bad fraction, junk prefix.
                 _ = (i % 3) switch
                 {
                     0 => sb.Append(inv, $"[00:{i % 60:D2}.99x]bad fraction line {i}\n"),

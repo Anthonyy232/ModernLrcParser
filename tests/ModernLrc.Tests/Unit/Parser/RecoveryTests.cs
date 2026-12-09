@@ -63,7 +63,6 @@ public sealed class RecoveryTests
     [Fact]
     public void DigitPrefixedMalformedTimestamp_EmitsLRC0002_NotLRC0004()
     {
-        // Out-of-range seconds — must not silently degrade to "unknown ID tag".
         var result = LrcParser.Parse("[00:99.00]should-not-be-lost\n[00:01.00]ok");
         result.Diagnostics.ShouldContain(d => d.Code == LrcDiagnosticIds.InvalidTimestamp);
         result.Diagnostics.ShouldNotContain(d => d.Code == LrcDiagnosticIds.UnknownIdTag);

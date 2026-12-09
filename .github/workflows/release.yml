@@ -19,7 +19,6 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          # SDK from global.json; the .NET 10 runtime runs the net10.0 tests.
           dotnet-version: 10.0.x
           global-json-file: global.json
 
@@ -82,7 +81,6 @@ jobs:
           grep -q '^\*\*Install:\*\* ' release.md || fail "an **Install:** line follows the changes"
           grep -q '^\*\*Full changelog:\*\* ' release.md || fail "the notes end with a **Full changelog:** line"
 
-      # Trusted publishing: exchanges the job's OIDC token for a short-lived NuGet key.
       - name: NuGet login
         id: nuget
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1

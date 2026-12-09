@@ -6,9 +6,7 @@ namespace ModernLrc.Tests.Contract;
 
 public sealed partial class DiagnosticCodeContractTests
 {
-    // Append-only: consumers switch on these, so an entry is never edited, removed or reused.
-    // A new code gets a new line.
-    private static readonly Dictionary<string, string> Pinned = new()
+    private static readonly Dictionary<string, string> ReleasedCodesAppendOnly = new()
     {
         ["UnclosedTag"] = "LRC0001",
         ["InvalidTimestamp"] = "LRC0002",
@@ -40,10 +38,10 @@ public sealed partial class DiagnosticCodeContractTests
         .ToDictionary(f => f.Name, f => (string)f.GetRawConstantValue()!);
 
     [Fact]
-    public void Codes_MatchThePinnedTable()
+    public void Codes_MatchTheAppendOnlyReleasedTable()
     {
-        Current.OrderBy(p => p.Value).ShouldBe(Pinned.OrderBy(p => p.Value));
-        Pinned.Values.ShouldBeUnique();
+        Current.OrderBy(p => p.Value).ShouldBe(ReleasedCodesAppendOnly.OrderBy(p => p.Value));
+        ReleasedCodesAppendOnly.Values.ShouldBeUnique();
     }
 
     [Fact]

@@ -32,4 +32,12 @@ public sealed class InputShapeTests
         result.Document.Lines.Count.ShouldBe(1);
         ((LrcPlainLine)result.Document.Lines[0]).Text.ShouldBe("keep");
     }
+
+    [Fact]
+    public void Parse_NulCharactersInText_AreKeptAndDoNotEndTheInput()
+    {
+        var result = LrcParser.Parse("[00:01.00]a\0b\n[00:02.00]\0c\n[00:03.00]d");
+
+        result.Document.Lines.Select(l => ((LrcPlainLine)l).Text).ShouldBe(["a\0b", "\0c", "d"]);
+    }
 }

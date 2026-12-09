@@ -3,15 +3,16 @@ using System.Text;
 
 namespace ModernLrc.Model;
 
-/// <summary>Side-output of <see cref="LrcTimestamp.TryParseWithShape"/> — the parsed value
-/// plus the shape information the scanner uses to drive its <c>LRC0030</c> /
-/// <c>LRC0031</c> diagnostics without re-walking the input.</summary>
-internal readonly record struct LrcTimestampShape(LrcTimestamp Value, bool IsCanonical, int FractionLength);
+internal readonly record struct LrcTimestampShape(LrcTimestamp Value, bool IsCanonical, int FractionLength)
+{
+    public bool HasSubMillisecondPrecision => FractionLength > 3;
+}
 
 public readonly partial struct LrcTimestamp
 {
-    /// <summary>Upper bound on hours (~100 years), so tick arithmetic cannot overflow.</summary>
     private const long MaxHours = 24L * 365 * 100;
+
+    private const int NoFraction = -1;
 
     /// <summary>Parse an LRC timestamp: <c>mm:ss</c> with an optional fraction after <c>.</c>,
     /// <c>,</c> or (legacy) <c>:</c>, or hours notation <c>h:mm:ss[.fff]</c>. Minutes are unbounded
@@ -41,11 +42,8 @@ public readonly partial struct LrcTimestamp
         return ok;
     }
 
-    /// <summary>Try-parse a span and report its shape, so the scanner can drive its
-    /// <c>LRC0030</c> / <c>LRC0031</c> diagnostics without a second pass.</summary>
     internal static bool TryParseWithShape(ReadOnlySpan<char> s, out LrcTimestampShape shape)
     {
-        // Fast path for the canonical mm:ss.xx shape, which nearly every real file uses.
         if (s is [var m1, var m2, ':', var s1, var s2, '.', var f1, var f2]
             && char.IsAsciiDigit(m1) && char.IsAsciiDigit(m2) && s1 is >= '0' and <= '5' && char.IsAsciiDigit(s2)
             && char.IsAsciiDigit(f1) && char.IsAsciiDigit(f2))
@@ -64,49 +62,79 @@ public readonly partial struct LrcTimestamp
 
         Span<Range> parts = stackalloc Range[5];
         int count = clock.Split(parts, ':');
+        ReadOnlySpan<Range> segments = parts[..count];
 
-        // Hours notation: h:mm:ss[.fff] or h:mm:ss:fff. With zero hours, "00:mm:ss" reads as
-        // the legacy mm:ss:ff form instead, as does anything the hours form rejects.
-        if (count is 3 or 4 && !(count == 4 && hasDecimal) && clock[parts[0]].ContainsAnyExcept('0')
-            && TryCompose(clock[parts[0]], clock[parts[1]], clock[parts[2]],
-                count == 4 ? clock[parts[3]] : decimals, hasFraction: count == 4 || hasDecimal,
-                out var value, out int fractionLength))
-        {
-            shape = new LrcTimestampShape(value, IsCanonical: false, fractionLength);
-            return true;
-        }
-
-        bool legacyColonFraction = count == 3 && !hasDecimal;
-        if (count != 2 && !legacyColonFraction) return false;
-        if (!TryCompose(default, clock[parts[0]], clock[parts[1]],
-                legacyColonFraction ? clock[parts[2]] : decimals, hasFraction: legacyColonFraction || hasDecimal,
-                out value, out fractionLength))
-            return false;
+        if (TryParseHoursNotation(clock, segments, decimals, hasDecimal, out shape)) return true;
+        if (!TryParseMinutesNotation(clock, segments, decimals, hasDecimal, out var value, out int fractionLength)) return false;
 
         bool isCanonical = hasDecimal && s[fractionSeparator] == '.' && fractionLength == 2;
         shape = new LrcTimestampShape(value, isCanonical, fractionLength);
         return true;
     }
 
-    /// <summary>Combine the segments; <paramref name="hours"/> is empty in the two-segment form,
-    /// where minutes are unbounded. <paramref name="fractionLength"/> is -1 without a fraction.</summary>
-    private static bool TryCompose(
+    private static bool TryParseHoursNotation(
+        ReadOnlySpan<char> clock, ReadOnlySpan<Range> segments, ReadOnlySpan<char> decimals, bool hasDecimal,
+        out LrcTimestampShape shape)
+    {
+        shape = default;
+        bool colonFraction = segments.Length == 4;
+        if (segments.Length is not (3 or 4) || (colonFraction && hasDecimal)) return false;
+        if (IsZeroHours(clock[segments[0]])) return false;
+        if (!TryComposeHours(clock[segments[0]], clock[segments[1]], clock[segments[2]],
+                colonFraction ? clock[segments[3]] : decimals, hasFraction: colonFraction || hasDecimal,
+                out var value, out int fractionLength))
+            return false;
+
+        shape = new LrcTimestampShape(value, IsCanonical: false, fractionLength);
+        return true;
+    }
+
+    private static bool IsZeroHours(ReadOnlySpan<char> hours) => !hours.ContainsAnyExcept('0');
+
+    private static bool TryParseMinutesNotation(
+        ReadOnlySpan<char> clock, ReadOnlySpan<Range> segments, ReadOnlySpan<char> decimals, bool hasDecimal,
+        out LrcTimestamp value, out int fractionLength)
+    {
+        value = default;
+        fractionLength = NoFraction;
+        bool legacyColonFraction = segments.Length == 3 && !hasDecimal;
+        if (segments.Length != 2 && !legacyColonFraction) return false;
+        return TryComposeMinutes(clock[segments[0]], clock[segments[1]],
+            legacyColonFraction ? clock[segments[2]] : decimals, hasFraction: legacyColonFraction || hasDecimal,
+            out value, out fractionLength);
+    }
+
+    private static bool TryComposeHours(
         ReadOnlySpan<char> hours, ReadOnlySpan<char> minutes, ReadOnlySpan<char> seconds,
         ReadOnlySpan<char> fraction, bool hasFraction, out LrcTimestamp value, out int fractionLength)
     {
+        if (TryParseDigits(hours, MaxHours, out long h))
+            return TryCompose(h, minutes, maxMinutes: 59, seconds, fraction, hasFraction, out value, out fractionLength);
         value = default;
-        fractionLength = hasFraction ? fraction.Length : -1;
-        long h = 0, frac = 0;
-        if (!hours.IsEmpty && !TryParseDigits(hours, MaxHours, out h)) return false;
-        if (!TryParseDigits(minutes, hours.IsEmpty ? MaxHours * 60 : 59, out long m)) return false;
+        fractionLength = NoFraction;
+        return false;
+    }
+
+    private static bool TryComposeMinutes(
+        ReadOnlySpan<char> minutes, ReadOnlySpan<char> seconds,
+        ReadOnlySpan<char> fraction, bool hasFraction, out LrcTimestamp value, out int fractionLength)
+        => TryCompose(0, minutes, maxMinutes: MaxHours * 60, seconds, fraction, hasFraction, out value, out fractionLength);
+
+    private static bool TryCompose(
+        long hours, ReadOnlySpan<char> minutes, long maxMinutes, ReadOnlySpan<char> seconds,
+        ReadOnlySpan<char> fraction, bool hasFraction, out LrcTimestamp value, out int fractionLength)
+    {
+        value = default;
+        fractionLength = hasFraction ? fraction.Length : NoFraction;
+        long frac = 0;
+        if (!TryParseDigits(minutes, maxMinutes, out long m)) return false;
         if (!TryParseDigits(seconds, 59, out long sec)) return false;
         if (hasFraction && !TryParseDigits(fraction, int.MaxValue, out frac)) return false;
 
-        // Scale the fraction to exactly three digits (milliseconds), truncating extra precision.
         for (int i = fraction.Length; i > 3; i--) frac /= 10;
         for (int i = fraction.Length; i < 3; i++) frac *= 10;
 
-        value = new LrcTimestamp(((h * 60 + m) * 60 + sec) * TimeSpan.TicksPerSecond + frac * TimeSpan.TicksPerMillisecond);
+        value = new LrcTimestamp(((hours * 60 + m) * 60 + sec) * TimeSpan.TicksPerSecond + frac * TimeSpan.TicksPerMillisecond);
         return true;
     }
 
@@ -124,7 +152,6 @@ public readonly partial struct LrcTimestamp
     static bool ISpanParsable<LrcTimestamp>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out LrcTimestamp result)
         => TryParse(s, provider, out result);
 
-    /// <summary>Longest possible output: <c>[</c> + 11-digit minutes + <c>:ss.fff]</c>.</summary>
     private const int MaxFormattedLength = 32;
 
     /// <inheritdoc />

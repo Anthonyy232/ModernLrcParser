@@ -3,9 +3,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Tests.Performance;
 
-// Bytes allocated are deterministic where time is not: going over a budget means
-// the parser or writer gained an allocation on its hot path. Budgets are the
-// measured figure (parse 33,000, write 40,120) plus headroom for runtime updates.
 public sealed class AllocationBudgetTests
 {
     private static readonly string Source = BuildSource();

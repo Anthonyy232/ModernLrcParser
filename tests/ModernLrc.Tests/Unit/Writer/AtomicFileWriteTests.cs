@@ -26,7 +26,6 @@ public sealed class AtomicFileWriteTests : IDisposable
     [Fact]
     public void WriteFile_FailedMove_CleansUpTempFile()
     {
-        // A directory at the destination makes File.Move fail after the temp file is written.
         var dest = Directory.CreateDirectory(Path.Combine(_dir, "destination")).FullName;
 
         Record.Exception(() => LrcWriter.WriteFile(_doc, dest)).ShouldNotBeNull();

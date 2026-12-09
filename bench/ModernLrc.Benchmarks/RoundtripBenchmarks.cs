@@ -3,8 +3,6 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Realistic end-to-end workflow: text → parse → document → write → text.
-/// Fidelity is exercised by the <see cref="DocumentShape.Mixed"/> shape.</summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("Roundtrip")]
 public class RoundtripBenchmarks

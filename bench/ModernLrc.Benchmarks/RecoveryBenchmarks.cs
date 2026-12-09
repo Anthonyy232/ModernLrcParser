@@ -3,14 +3,12 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Worst-case recovery cost: tolerant parse over an error-rich document.
-/// Confirms diagnostic-emission overhead stays linear and that strict-mode short-circuits.</summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("Recovery")]
 public class RecoveryBenchmarks
 {
     private const int LineCount = 1000;
-    private const int BadLineEveryNth = 10; // ~10% malformed
+    private const int BadLineEveryNth = 10;
 
     private string _clean = string.Empty;
     private string _errorRich = string.Empty;

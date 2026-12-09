@@ -2,8 +2,6 @@ using System.Buffers;
 
 namespace ModernLrc.Internal;
 
-/// <summary>Staging buffer for sinks that need the whole render before writing. Rents from
-/// <see cref="ArrayPool{T}.Shared"/> so growth leaves no garbage behind.</summary>
 internal sealed class PooledCharBuffer : IBufferWriter<char>, IDisposable
 {
     private char[] _buffer = ArrayPool<char>.Shared.Rent(4096);

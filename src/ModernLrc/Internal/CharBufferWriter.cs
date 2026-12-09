@@ -3,8 +3,6 @@ using System.Globalization;
 
 namespace ModernLrc.Internal;
 
-/// <summary>Appends chars to an <see cref="IBufferWriter{T}"/> without intermediate strings.
-/// Call <see cref="Commit"/> when done.</summary>
 internal ref struct CharBufferWriter
 {
     private const int MinLease = 256;
@@ -37,7 +35,6 @@ internal ref struct CharBufferWriter
         _written += charsWritten;
     }
 
-    /// <summary>Flush what has been written and lease a span of at least <paramref name="size"/> chars.</summary>
     private void Lease(int size)
     {
         Commit();

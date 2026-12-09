@@ -5,8 +5,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Tests.Unit.Writer;
 
-/// <summary>Every sink renders the same text as <see cref="LrcWriter.Write(LrcDocument, LrcWriteOptions?)"/>;
-/// byte sinks encode it with <see cref="LrcWriteOptions.Encoding"/>.</summary>
 public sealed class SinkTests
 {
     private static readonly LrcDocument Doc = new LrcDocumentBuilder()

@@ -11,7 +11,7 @@ public sealed class ValidateForWriteTests
     {
         var doc = new LrcDocumentBuilder()
             .AddLine("00:01.00", "she", LrcVoice.Female)
-            .AddLine("00:02.00", "untimed")  // EffectiveVoice = Default
+            .AddLine("00:02.00", "untimed")
             .Build();
         var diagnostics = LrcWriter.ValidateForWrite(doc);
         diagnostics.ShouldContain(d => d.Code == LrcDiagnosticIds.UnrepresentableVoiceTransition);

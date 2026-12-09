@@ -135,7 +135,6 @@ public static partial class LrcWriter
         return buffer;
     }
 
-    /// <summary>Render and encode, including the preamble when <see cref="LrcWriteOptions.EmitByteOrderMark"/> is set.</summary>
     private static byte[] Encode(LrcDocument document, LrcWriteOptions? options)
     {
         options ??= LrcWriteOptions.Default;
@@ -197,7 +196,7 @@ public static partial class LrcWriter
     private static void TryDelete(string tmp)
     {
         try { File.Delete(tmp); }
-        catch (IOException) { /* best-effort */ }
-        catch (UnauthorizedAccessException) { /* best-effort */ }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 }

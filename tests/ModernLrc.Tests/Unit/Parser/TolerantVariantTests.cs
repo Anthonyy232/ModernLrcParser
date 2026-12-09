@@ -7,9 +7,9 @@ namespace ModernLrc.Tests.Unit.Parser;
 public sealed class TolerantVariantTests
 {
     [Theory]
-    [InlineData("[00:01]hello")]          // no fraction
-    [InlineData("[00:01.500]hello")]      // ms precision
-    [InlineData("[00:01:50]hello")]       // colon as fraction separator
+    [InlineData("[00:01]hello")]
+    [InlineData("[00:01.500]hello")]
+    [InlineData("[00:01:50]hello")]
     public void NonStandardVariant_IsAcceptedWithLRC0030(string source)
     {
         var result = LrcParser.Parse(source);
@@ -38,8 +38,8 @@ public sealed class TolerantVariantTests
     }
 
     [Theory]
-    [InlineData("[01:23,45]hello", 83_450L)]    // mm:ss,ff
-    [InlineData("[01:23,450]hello", 83_450L)]   // mm:ss,fff
+    [InlineData("[01:23,45]hello", 83_450L)]
+    [InlineData("[01:23,450]hello", 83_450L)]
     public void CommaDecimal_IsAcceptedWithLRC0030(string input, long expectedMs)
     {
         var result = LrcParser.Parse(input);

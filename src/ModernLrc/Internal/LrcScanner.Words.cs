@@ -7,22 +7,18 @@ namespace ModernLrc.Internal;
 
 internal ref partial struct LrcScanner
 {
-    /// <summary>Parse <c>text?&lt;ts&gt;text&lt;ts&gt;text…</c> after the line timestamps. Each word's
-    /// text runs verbatim to the next <c>&lt;</c>, so concatenating the words reproduces the line.</summary>
     private void ScanEnhancedWords(List<LrcTimestamp> lineStamps)
     {
         int start = _cursor.Position;
         int line = _cursor.Line;
         int column = _cursor.Column;
         var content = _cursor.Slice(_cursor.IndexOfLineEnd() - start);
-        if (content is [.. var body, '\r']) content = body; // CRLF: the line end scan stopped at the CR
+        if (content is [.. var body, '\r']) content = body;
 
         var words = _wordScratch;
         words.Clear();
         bool anyTimed = false;
 
-        // ScanLine only calls this after finding a '<' on the line. Leading text is anchored
-        // at the line timestamp.
         int i = content.IndexOf('<');
         if (i > 0) words.Add(new LrcWord(lineStamps[0], content[..i].ToString()));
 
@@ -45,7 +41,6 @@ internal ref partial struct LrcScanner
 
                 if (words.Count > 0)
                 {
-                    // Keep the rest of the line as literal text on the previous word.
                     words[^1] = words[^1] with { Text = words[^1].Text + content[i..].ToString() };
                     break;
                 }
@@ -53,7 +48,7 @@ internal ref partial struct LrcScanner
                 continue;
             }
 
-            if (shape.FractionLength > 3)
+            if (shape.HasSubMillisecondPrecision)
             {
                 _diag.Emit(LrcDiagnosticSeverity.Info, LrcDiagnosticIds.TruncatedPrecision,
                     line, column + i, close + 1, $"Sub-millisecond precision in '<{inside.ToString()}>' was truncated.");
@@ -74,7 +69,6 @@ internal ref partial struct LrcScanner
         }
         else
         {
-            // No valid <ts>word pair: keep the text as a plain line rather than dropping it.
             _diag.Emit(LrcDiagnosticSeverity.Info, LrcDiagnosticIds.EmptyEnhancedWord,
                 line, column + i, 0, "Enhanced line had no parseable words.");
             EmitPlainFanOut(content.ToString(), lineStamps);
@@ -84,7 +78,6 @@ internal ref partial struct LrcScanner
         _cursor.ConsumeLineTerminator();
     }
 
-    /// <summary>Emit one <see cref="LrcPlainLine"/> per timestamp, all sharing <paramref name="text"/>.</summary>
     private void EmitPlainFanOut(string text, List<LrcTimestamp> stamps)
     {
         foreach (var ts in CollectionsMarshal.AsSpan(stamps))

@@ -3,9 +3,6 @@ using ModernLrc.Model;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Realistic playback hot-path: <see cref="LrcDocumentExtensions.FindLineAt"/> and
-/// <see cref="LrcDocumentExtensions.LinesInRange"/>. A karaoke / lyric-display consumer calls
-/// these per video frame, so per-call cost matters more than throughput on a single document.</summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("Playback")]
 public class PlaybackBenchmarks
@@ -21,8 +18,6 @@ public class PlaybackBenchmarks
     {
         _doc = Sources.BuildDocument(LineCount, DocumentShape.Mixed);
 
-        // 16 query points spread across the document, including misses before the first
-        // and after the last line — exercises both the binary-search hit and miss paths.
         _queryPoints = new TimeSpan[16];
         long lastMs = LineCount * 1_000L;
         for (int i = 0; i < _queryPoints.Length; i++)
@@ -44,7 +39,7 @@ public class PlaybackBenchmarks
     public int LinesInRange_HalfDocumentWindow()
     {
         var start = TimeSpan.Zero;
-        var end = TimeSpan.FromMilliseconds(LineCount * 500L); // first half
+        var end = TimeSpan.FromMilliseconds(LineCount * 500L);
         int count = 0;
         foreach (var _ in _doc.LinesInRange(start, end)) count++;
         return count;
@@ -53,7 +48,6 @@ public class PlaybackBenchmarks
     [Benchmark]
     public TimeSpan GetEffectiveTime_AppliesOffset()
     {
-        // Document carries a -150 ms offset (set by Sources.BuildDocument).
         var ts = _doc.Lines[_doc.Lines.Count / 2].Timestamp;
         return _doc.GetEffectiveTime(ts);
     }

@@ -12,7 +12,6 @@
 
     <PackageId>ModernLrc</PackageId>
     <Version>3.0.0</Version>
-    <!-- pack fails on a break from the last release; move the baseline with each release -->
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion>3.0.0</PackageValidationBaselineVersion>
     <Authors>Anthony La</Authors>

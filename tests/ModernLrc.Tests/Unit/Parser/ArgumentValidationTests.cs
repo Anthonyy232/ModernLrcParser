@@ -9,7 +9,6 @@ public sealed class ArgumentValidationTests
     [Fact]
     public void Parse_UnreadableStream_Throws()
     {
-        // A closed MemoryStream is not readable.
         var ms = new MemoryStream();
         ms.Close();
         Should.Throw<ArgumentException>(() => LrcParser.Parse(ms));

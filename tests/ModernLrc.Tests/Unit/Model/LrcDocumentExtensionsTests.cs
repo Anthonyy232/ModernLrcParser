@@ -71,7 +71,6 @@ public sealed class LrcDocumentExtensionsTests
     [Fact]
     public void FindLineAt_HonoursOffset()
     {
-        // A positive offset shows lyrics sooner, as in other LRC players: +500 moves the line at 1_000 to 500.
         var doc = BuildDoc(TimeSpan.FromMilliseconds(500), (1_000, "a"), (2_000, "b"));
         var line = doc.FindLineAt(TimeSpan.FromMilliseconds(500));
         ((LrcPlainLine)line!).Text.ShouldBe("a");
@@ -92,7 +91,6 @@ public sealed class LrcDocumentExtensionsTests
     [Fact]
     public void LinesInRange_PreservesDocumentOrder_OnTies()
     {
-        // Two lines with the same timestamp — original order must be preserved.
         var t = LrcTimestamp.FromMilliseconds(1_000);
         var doc = new LrcDocument
         {

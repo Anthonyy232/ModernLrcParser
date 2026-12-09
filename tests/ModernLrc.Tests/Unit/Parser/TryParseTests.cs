@@ -27,7 +27,6 @@ public sealed class TryParseTests
         var ok = LrcParser.TryParse(
             "[bad]junk".AsSpan(), out var doc, out var diagnostics);
         ok.ShouldBeFalse();
-        // "[bad]junk" — 'b' is alpha → malformed ID tag (no colon) → LRC0003
         diagnostics.ShouldContain(d => d.Code == "LRC0003");
     }
 }

@@ -3,7 +3,6 @@ using ModernLrc;
 
 namespace ModernLrc.Benchmarks;
 
-/// <summary>Parse-path coverage: every public input shape × document size × document complexity.</summary>
 [MemoryDiagnoser]
 [CategoriesColumn]
 [BenchmarkCategory("Parse")]

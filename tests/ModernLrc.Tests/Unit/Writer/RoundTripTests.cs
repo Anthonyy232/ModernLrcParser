@@ -55,8 +55,6 @@ public sealed class RoundTripTests
     [Fact]
     public void ScatteredMultiTimestampGroup_RoundTripsAsSeparateLines_KeepingVoice()
     {
-        // Sorting interleaves the 01s/05s group with the 02s/03s lines, so the writer
-        // (which only collapses adjacent lines) emits 05s on its own line.
         const string input =
             "[00:01.00][00:05.00]F: she sings\n" +
             "[00:02.00]still hers\n" +

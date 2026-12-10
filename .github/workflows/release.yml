@@ -67,7 +67,6 @@ jobs:
           name: nupkg
           path: nupkg
 
-      # A pushed package can't be taken back, so stop before it if the release can't finish.
       - name: Check the tag matches the package and a draft release exists
         run: |
           test -f "nupkg/ModernLrc.${GITHUB_REF_NAME#v}.nupkg" || { echo "::error::tag $GITHUB_REF_NAME does not match the package version"; exit 1; }

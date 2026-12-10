@@ -16,8 +16,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -38,8 +36,8 @@ jobs:
       - name: AOT publish + smoke
         run: |
           for tfm in net10.0 net11.0; do
-            dotnet publish tests/ModernLrc.Tests.Aot/ModernLrc.Tests.Aot.csproj -c Release -f $tfm -o aot-$tfm
-            ./aot-$tfm/ModernLrc.Tests.Aot
+            dotnet publish tests/ModernLrc.Tests.Aot/ModernLrc.Tests.Aot.csproj -c Release -f $tfm -o "$RUNNER_TEMP/aot-$tfm"
+            "$RUNNER_TEMP/aot-$tfm/ModernLrc.Tests.Aot"
           done
 
       - name: Pack

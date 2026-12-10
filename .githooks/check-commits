@@ -1,5 +1,4 @@
 #!/bin/sh
-# Run by the repo's check through git, whose sh Windows has: git -c alias.x='!sh .githooks/check-commits' x
 hooks=$(dirname "$0")
 [ -f .pre-commit-config.yaml ] || git config core.hooksPath .githooks
 base=${COMMIT_BASE:-origin/main}

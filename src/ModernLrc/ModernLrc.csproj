@@ -13,7 +13,7 @@
     <PackageId>ModernLrc</PackageId>
     <Version>3.0.1</Version>
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>3.0.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>3.0.1</PackageValidationBaselineVersion>
     <Authors>Anthony La</Authors>
     <Copyright>Copyright © 2026 Anthony La</Copyright>
     <Description>A fast LRC lyrics parser and writer for .NET 10 and .NET 11, with word timing, duet voices and diagnostics instead of exceptions.</Description>

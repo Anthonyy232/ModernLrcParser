@@ -11,7 +11,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <PackageId>ModernLrc</PackageId>
-    <Version>3.0.0</Version>
+    <Version>3.0.1</Version>
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion>3.0.0</PackageValidationBaselineVersion>
     <Authors>Anthony La</Authors>
